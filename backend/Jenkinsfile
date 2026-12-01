@@ -1,0 +1,16 @@
+pipeline {
+  agent any
+  stages {
+    stage('Checkout') { steps { checkout scm } }
+    stage('Unit tests') {
+      steps {
+        sh 'docker run --rm -v "$PWD":/w -w /w mcr.microsoft.com/dotnet/sdk:8.0 dotnet test tests/StudyApi.Tests'
+      }
+    }
+    stage('Build images') { steps { sh 'docker compose build' } }
+    stage('Deploy (local server)') {
+      when { branch 'main' }
+      steps { sh 'docker compose up -d' }
+    }
+  }
+}

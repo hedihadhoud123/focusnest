@@ -1,0 +1,21 @@
+# secrets - never commit
+.env
+*.key
+*.crt
+*.pem
+login.json
+start.json
+reg.json
+
+# backend
+backend/backups/*
+!backend/backups/.gitkeep
+**/bin/
+**/obj/
+
+# flutter
+mobile/build/
+mobile/.dart_tool/
+mobile/.idea/
+mobile/android/.gradle/
+mobile/android/local.propertiesmobile/android/.kotlin/
